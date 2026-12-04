@@ -8,7 +8,7 @@
 <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&amp;family=Mukta:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
 <style>
   :root {
     --red-light: #c0161f;
@@ -32,6 +32,10 @@
     font-family: "Mukta", "Noto Sans Devanagari", sans-serif;
     color: var(--ink);
     -webkit-font-smoothing: antialiased;
+    /* Print the gradient rules, location banner and ornaments even when the
+       browser's "Print backgrounds" option is off. */
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   /* Full-screen: the letterhead sheet fills the whole viewport. */
