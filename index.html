@@ -210,11 +210,21 @@
   .toolbar button:hover { filter: brightness(1.08); }
 
   @media print {
-    @page { size: A4 landscape; margin: 0; }
-    html, body { background: #fff; }
-    .stage { min-height: auto; }
+    /* A4 portrait with comfortable margins so the header isn't jammed against
+       the paper edge (top space) and the footer sits near the bottom. */
+    @page { size: A4 portrait; margin: 14mm 12mm; }
+    html, body { background: #fff; height: auto; }
+    .stage { display: block; min-height: 0; }
     .toolbar { display: none !important; }
-    .sheet { min-height: 100vh; padding: 3vh 4.5vw 0; }
+    .sheet {
+      /* Fill most of the A4 portrait printable area (~269mm) on a single page. */
+      min-height: 258mm;
+      padding: 0;
+    }
+    .body-area { min-height: 0; }
+    /* In the narrower portrait width, let the title/banner wrap instead of clipping. */
+    .org-name { white-space: normal; }
+    .loc-pill { white-space: normal; }
   }
 
   /* Small screens / phones: let the long Devanagari lines wrap gracefully */
