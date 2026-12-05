@@ -4,25 +4,55 @@ Official website for **श्री. छत्रपती शिवाजी �
 
 🌐 Live: https://shivajipratishthan.org
 
-## What it is
-
-A full-screen digital letterhead for the sanstha — logo, title, location banner, date field, and contact footer — served as a static page via GitHub Pages. Open it in a browser and use the **Print / Save PDF** button to print on the letterhead or export a PDF (A4 portrait).
+Built with **React + Vite** and deployed to **GitHub Pages** automatically via GitHub Actions.
 
 ## Project structure
 
-- `index.html` — the letterhead page (self-contained HTML + CSS, Devanagari web fonts)
-- `assets/` — logos (`emblem.jpg` — Shivaji Maharaj medallion, `logo.jpg` — hands emblem)
-- `_config.yml` — Jekyll config (`jekyll-theme-cayman`) that styles any future Markdown pages
-- `CNAME` — custom domain (`shivajipratishthan.org`)
+```
+index.html              Vite entry (GA4 tag, fonts, #root mount)
+src/
+  main.jsx              React entry — mounts <App/>
+  App.jsx               Print toolbar + <Home/>
+  styles.css            All letterhead styles
+  components/
+    Header.jsx          Emblem, org name, location banner, gold rule
+    Footer.jsx          Contact line (address, phone, email, website)
+  pages/
+    Home.jsx            The letterhead sheet: Header + date + body + Footer
+public/
+  CNAME                 Custom domain (shivajipratishthan.org)
+  assets/               Logos (emblem.jpg, logo.jpg)
+.github/workflows/
+  deploy.yml            Build + deploy to GitHub Pages
+```
+
+Files in `public/` are copied verbatim into the build, so `CNAME` and the
+logos keep their paths (`/assets/...`) on the live site.
 
 ## Run locally
 
 ```bash
-python3 -m http.server 8000
+npm install
+npm run dev
 ```
 
-Then open http://localhost:8000 in your browser.
+Then open the URL Vite prints (default http://localhost:5173).
+
+To preview a production build locally:
+
+```bash
+npm run build
+npm run preview
+```
 
 ## Deployment
 
-Hosted on **GitHub Pages** from the `main` branch (root folder). Pushing to `main` rebuilds and redeploys the site automatically. The custom domain uses an auto-renewing Let's Encrypt certificate with HTTPS enforced.
+Pushing to `main` triggers `.github/workflows/deploy.yml`, which builds the
+site and publishes `dist/` to GitHub Pages. The custom domain uses an
+auto-renewing Let's Encrypt certificate with HTTPS enforced.
+
+## Adding pages later
+
+Add a component under `src/`, render it from `App.jsx` (or introduce a router
+such as `react-router-dom`), and reuse `<Header/>` / `<Footer/>` to keep the
+look consistent. Put any new images in `public/assets/`.
