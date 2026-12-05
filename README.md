@@ -51,6 +51,28 @@ Pushing to `main` triggers `.github/workflows/deploy.yml`, which builds the
 site and publishes `dist/` to GitHub Pages. The custom domain uses an
 auto-renewing Let's Encrypt certificate with HTTPS enforced.
 
+## Donor ticker
+
+The scrolling "देणगीदार" banner at the top of the home page is driven by the
+GitHub repository variable **`DONORS`** — no code change is needed to update it.
+
+Edit it under **Settings → Secrets and variables → Actions → Variables**, one
+donor per line as `Name | Amount` (the amount is optional):
+
+```
+श्री. समीर सीताराम धुलप | २००००
+श्री. प्रतिक शि. वाघरे | ५०००
+```
+
+The deploy workflow passes `DONORS` to the build as `VITE_DONORS`, which Vite
+inlines into the banner. Any push to `main` (or a manual re-run of the deploy
+workflow) picks up the latest value.
+
+- **Clear the variable to hide the banner** — an empty `DONORS` removes the
+  ticker from the page entirely.
+- If the variable has never been set, a built-in fallback list in
+  `src/components/DonorBanner.jsx` is shown instead.
+
 ## Adding pages later
 
 Add a component under `src/`, render it from `App.jsx` (or introduce a router
