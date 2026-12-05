@@ -3,20 +3,21 @@
 // The list is configurable without a code change: set the GitHub repository
 // variable DONORS (Settings → Secrets and variables → Actions → Variables).
 // The deploy workflow passes it to the build as VITE_DONORS, which Vite inlines
-// here. One donor per line, "Name | Amount" (the amount is optional):
+// here. One donor per line, "Name | Amount" (the amount is optional). The
+// amount is shown exactly as written, so include the ₹ symbol if you want it:
 //
-//   श्री. समीर सीताराम धुलप | २००००
-//   श्री. प्रतिक शि. वाघरे | ५०००
+//   श्री. समीर सीताराम धुलप | ₹ २००००
+//   श्री. प्रतिक शि. वाघरे | ₹ ५०००
 //
 // Setting DONORS to an empty value hides the banner entirely — that is the
 // off switch. The fallback list below is used only when the variable is not
 // defined at all (local dev, or before it has ever been configured).
-const DEFAULT_DONORS = `श्री. चंद्रकांत के. मांडवकर | ५०००
-कै. केशव ता. मांडवकर यांच्या स्मरणार्थ श्री. चंद्रकांत के. मांडवकर यांजकडून | ५१५१
-श्री. समिर स. मांडवकर | १००००
-कै. मालती मा. शिंके यांच्या स्मरणार्थ श्री. रविंद्र मा. शिंके यांजकडून | ५०००
-श्री. समीर सीताराम धुलप | २००००
-श्री. प्रतिक शि. वाघरे | ५०००`;
+const DEFAULT_DONORS = `श्री. चंद्रकांत के. मांडवकर | ₹ ५०००
+कै. केशव ता. मांडवकर यांच्या स्मरणार्थ श्री. चंद्रकांत के. मांडवकर यांजकडून | ₹ ५१५१
+श्री. समिर स. मांडवकर | ₹ १००००
+कै. मालती मा. शिंके यांच्या स्मरणार्थ श्री. रविंद्र मा. शिंके यांजकडून | ₹ ५०००
+श्री. समीर सीताराम धुलप | ₹ २००००
+श्री. प्रतिक शि. वाघरे | ₹ ५०००`;
 
 function parseDonors(raw) {
   return raw
@@ -45,7 +46,7 @@ export default function DonorBanner() {
     donors.map((d, i) => (
       <span className="donor-item" key={`${keyPrefix}-${i}`}>
         <span className="donor-name">{d.name}</span>
-        {d.amount && <span className="donor-amt"> — ₹{d.amount}</span>}
+        {d.amount && <span className="donor-amt"> — {d.amount}</span>}
         <span className="donor-thanks"> · धन्यवाद!</span>
         <span className="donor-sep" aria-hidden="true">
           ◆
