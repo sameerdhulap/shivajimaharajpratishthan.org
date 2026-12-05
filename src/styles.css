@@ -354,3 +354,8 @@ html, body {
   .frame { border-color: #ccc; }
   .qr { border-color: #999; }
 }
+
+/* Roomier side margins on desktop so the content isn't edge-to-edge. */
+@media (min-width: 1000px) {
+  .sheet { padding-left: 100px; padding-right: 100px; }
+}
