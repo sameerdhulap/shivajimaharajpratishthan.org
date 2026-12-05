@@ -6,7 +6,9 @@ import Filmstrip from "./Filmstrip.jsx";
 // a UPI "Donate" button + scannable QR, and the work-in-progress film strip.
 const UPI_ID = "9067615771@ibl";
 const PAYEE = "Shri Chhatrapati Shivaji Maharaj Pratishthan";
-const NOTE = "देणगी - सभागृह";
+// Keep the UPI note ASCII — many UPI apps render non-ASCII (Devanagari)
+// notes as raw hex bytes. The on-page QR caption stays in Marathi.
+const NOTE = "Donation - Sabhagruha";
 const UPI_LINK = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(
   PAYEE
 )}&cu=INR&tn=${encodeURIComponent(NOTE)}`;
