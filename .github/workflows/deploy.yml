@@ -37,6 +37,9 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          # Donor ticker contents (repository variable → inlined by Vite).
+          VITE_DONORS: ${{ vars.DONORS }}
 
       - name: Configure Pages
         uses: actions/configure-pages@v6

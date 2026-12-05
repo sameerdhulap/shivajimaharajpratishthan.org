@@ -359,3 +359,68 @@ html, body {
 @media (min-width: 1000px) {
   .sheet { padding-left: 100px; padding-right: 100px; }
 }
+
+/* Donor ticker — scrolling marquee at the very top of the home page. */
+.donor-banner {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  background: linear-gradient(90deg, var(--red-deep) 0%, var(--red) 100%);
+  color: #fff7e6;
+  overflow: hidden;
+  border-bottom: 2px solid var(--gold);
+}
+.donor-banner-label {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%);
+  color: var(--red-deep);
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  z-index: 1;
+}
+.donor-viewport {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.donor-track {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  will-change: transform;
+  animation: donor-marquee 38s linear infinite;
+}
+.donor-viewport:hover .donor-track { animation-play-state: paused; }
+.donor-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 14px;
+}
+.donor-name { font-weight: 700; }
+.donor-amt { color: var(--gold-light); font-weight: 700; margin-left: 2px; }
+.donor-thanks { color: var(--gold-light); font-weight: 600; margin-left: 4px; }
+.donor-sep { color: var(--gold); margin: 0 34px; font-size: 9px; }
+
+@keyframes donor-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Respect reduced-motion: stop the scroll and let the list scroll by hand. */
+@media (prefers-reduced-motion: reduce) {
+  .donor-track { animation: none; }
+  .donor-viewport { overflow-x: auto; }
+}
+
+@media print {
+  .donor-banner { display: none !important; }
+}
