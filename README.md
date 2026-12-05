@@ -57,11 +57,12 @@ The scrolling "देणगीदार" banner at the top of the home page is d
 GitHub repository variable **`DONORS`** — no code change is needed to update it.
 
 Edit it under **Settings → Secrets and variables → Actions → Variables**, one
-donor per line as `Name | Amount` (the amount is optional):
+donor per line as `Name | Amount` (the amount is optional). The amount is shown
+exactly as written, so include the `₹` symbol if you want it:
 
 ```
-श्री. समीर सीताराम धुलप | २००००
-श्री. प्रतिक शि. वाघरे | ५०००
+श्री. समीर सीताराम धुलप | ₹ २००००
+श्री. प्रतिक शि. वाघरे | ₹ ५०००
 ```
 
 The deploy workflow passes `DONORS` to the build as `VITE_DONORS`, which Vite
