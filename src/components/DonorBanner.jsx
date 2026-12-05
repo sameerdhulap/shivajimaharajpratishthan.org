@@ -8,8 +8,9 @@
 //   श्री. समीर सीताराम धुलप | २००००
 //   श्री. प्रतिक शि. वाघरे | ५०००
 //
-// When the variable is unset (local dev, or before it is configured) the list
-// below is used so the banner always has something to show.
+// Setting DONORS to an empty value hides the banner entirely — that is the
+// off switch. The fallback list below is used only when the variable is not
+// defined at all (local dev, or before it has ever been configured).
 const DEFAULT_DONORS = `श्री. चंद्रकांत के. मांडवकर | ५०००
 कै. केशव ता. मांडवकर यांच्या स्मरणार्थ श्री. चंद्रकांत के. मांडवकर यांजकडून | ५१५१
 श्री. समिर स. मांडवकर | १००००
@@ -31,7 +32,11 @@ function parseDonors(raw) {
 }
 
 export default function DonorBanner() {
-  const donors = parseDonors(import.meta.env.VITE_DONORS || DEFAULT_DONORS);
+  // Distinguish "not configured" (undefined → use fallback) from "configured
+  // empty" ("" → hide): an empty variable yields no donors, so nothing renders.
+  const configured = import.meta.env.VITE_DONORS;
+  const raw = configured === undefined ? DEFAULT_DONORS : configured;
+  const donors = parseDonors(raw);
   if (!donors.length) return null;
 
   // The track holds two identical copies of the list; the marquee animation

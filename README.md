@@ -66,8 +66,12 @@ donor per line as `Name | Amount` (the amount is optional):
 
 The deploy workflow passes `DONORS` to the build as `VITE_DONORS`, which Vite
 inlines into the banner. Any push to `main` (or a manual re-run of the deploy
-workflow) picks up the latest value. If the variable is unset, a built-in
-fallback list in `src/components/DonorBanner.jsx` is shown instead.
+workflow) picks up the latest value.
+
+- **Clear the variable to hide the banner** — an empty `DONORS` removes the
+  ticker from the page entirely.
+- If the variable has never been set, a built-in fallback list in
+  `src/components/DonorBanner.jsx` is shown instead.
 
 ## Adding pages later
 
