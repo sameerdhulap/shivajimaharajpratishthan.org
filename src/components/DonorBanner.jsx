@@ -46,8 +46,8 @@ export default function DonorBanner() {
     donors.map((d, i) => (
       <span className="donor-item" key={`${keyPrefix}-${i}`}>
         <span className="donor-name">{d.name}</span>
-        {d.amount && <span className="donor-amt"> — {d.amount} मिळाले</span>}
-        <span className="donor-thanks"> · धन्यवाद!</span>
+        {d.amount && <span className="donor-amt"> — {d.amount} मिळाले.</span>}
+        <span className="donor-thanks">धन्यवाद!</span>
         <span className="donor-sep" aria-hidden="true">
           ◆
         </span>

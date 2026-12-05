@@ -407,7 +407,7 @@ html, body {
 }
 .donor-name { font-weight: 700; }
 .donor-amt { color: var(--gold-light); font-weight: 700; margin-left: 2px; }
-.donor-thanks { color: var(--gold-light); font-weight: 600; margin-left: 4px; }
+.donor-thanks { color: var(--gold-light); font-weight: 600; margin-left: 12px; }
 .donor-sep { color: var(--gold); margin: 0 34px; font-size: 9px; }
 
 @keyframes donor-marquee {
