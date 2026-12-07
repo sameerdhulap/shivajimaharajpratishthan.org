@@ -398,9 +398,9 @@ html, body {
   flex-wrap: nowrap;
   white-space: nowrap;
   will-change: transform;
-  /* Hold at the start for 3s on load so the first donor is readable
+  /* Hold at the start for 2s on load so the first donor is readable
      before the marquee begins scrolling. */
-  animation: donor-marquee 38s linear 3s infinite;
+  animation: donor-marquee 38s linear 2s infinite;
 }
 .donor-viewport:hover .donor-track { animation-play-state: paused; }
 .donor-item {
