@@ -389,6 +389,8 @@ html, body {
   display: flex;
   align-items: center;
   overflow: hidden;
+  /* Gap so the first donor doesn't butt against the gold label. */
+  padding-left: 24px;
 }
 .donor-track {
   display: inline-flex;
@@ -396,7 +398,9 @@ html, body {
   flex-wrap: nowrap;
   white-space: nowrap;
   will-change: transform;
-  animation: donor-marquee 38s linear infinite;
+  /* Hold at the start for 2s on load so the first donor is readable
+     before the marquee begins scrolling. */
+  animation: donor-marquee 38s linear 2s infinite;
 }
 .donor-viewport:hover .donor-track { animation-play-state: paused; }
 .donor-item {
