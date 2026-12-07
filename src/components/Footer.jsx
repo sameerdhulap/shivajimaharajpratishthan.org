@@ -14,8 +14,8 @@ export default function Footer() {
           धुळपवाडी - ओमळी, ता. चिपळूण, जि. रत्नागिरी
         </span>
         <span className="sep">|</span> संपर्क : +91 98673 07669
-        <span className="sep">|</span> ई-मेल : contact.shivajipratishthan@gmail.com
-        <span className="sep">|</span> वेबसाइट : www.shivajipratishthan.org
+        <span className="sep">|</span> ई-मेल : contact.shivajimaharajpratishthan@gmail.com
+        <span className="sep">|</span> वेबसाइट : www.shivajimaharajpratishthan.org
       </div>
     </div>
   );

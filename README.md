@@ -1,8 +1,8 @@
-# shivajipratishthan.org
+# shivajimaharajpratishthan.org
 
 Official website for **श्री. छत्रपती शिवाजी महाराज प्रतिष्ठान**, धुळपवाडी - ओमळी, ता. चिपळूण, जि. रत्नागिरी.
 
-🌐 Live: https://shivajipratishthan.org
+🌐 Live: https://shivajimaharajpratishthan.org
 
 Built with **React + Vite** and deployed to **GitHub Pages** automatically via GitHub Actions.
 
@@ -20,7 +20,7 @@ src/
   pages/
     Home.jsx            The letterhead sheet: Header + date + body + Footer
 public/
-  CNAME                 Custom domain (shivajipratishthan.org)
+  CNAME                 Custom domain (shivajimaharajpratishthan.org)
   assets/               Logos (emblem.jpg, logo.jpg)
 .github/workflows/
   deploy.yml            Build + deploy to GitHub Pages
