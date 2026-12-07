@@ -389,6 +389,8 @@ html, body {
   display: flex;
   align-items: center;
   overflow: hidden;
+  /* Gap so the first donor doesn't butt against the gold label. */
+  padding-left: 24px;
 }
 .donor-track {
   display: inline-flex;
