@@ -51,27 +51,6 @@ Pushing to `main` triggers `.github/workflows/deploy.yml`, which builds the
 site and publishes `dist/` to GitHub Pages. The custom domain uses an
 auto-renewing Let's Encrypt certificate with HTTPS enforced.
 
-### DNS setup (custom domain)
-
-The domain is registered at **NameCheap**. To point it at GitHub Pages, open
-**Domain → Advanced DNS**, remove the default parking records (the
-`CNAME @ → parkingpage` and any default `www`), then add:
-
-| Type  | Host | Value                   |
-| ----- | ---- | ----------------------- |
-| A     | `@`  | `185.199.108.153`       |
-| A     | `@`  | `185.199.109.153`       |
-| A     | `@`  | `185.199.110.153`       |
-| A     | `@`  | `185.199.111.153`       |
-| CNAME | `www`| `sameerdhulap.github.io.`|
-
-Optional IPv6 (four `AAAA @` records): `2606:50c0:8000::153`,
-`2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`.
-
-The custom domain is already set in **Settings → Pages** (it also lives in
-`public/CNAME`). Once DNS propagates, GitHub provisions the TLS certificate;
-then tick **Enforce HTTPS**.
-
 ## Donor ticker
 
 The scrolling "देणगीदार" banner at the top of the home page is driven by the
